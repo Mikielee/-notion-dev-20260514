@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notion Developer — 10 Use Cases for SMEs and Startups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1652F0;
+    --blue-soft: #E8EEFD;
+    --dark: #191919;
+    --muted: #6B6B6B;
+    --card: #F4F4F2;
+    --line: #E5E5E1;
+    --white: #FFFFFF;
+    --success: #28CC62;
+    --shadow: 0 1px 0 var(--line);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--white);
+    color: var(--dark);
+    line-height: 1.5;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .mono { font-family: 'Press Start 2P', monospace; letter-spacing: 0.5px; }
+
+  /* Layout */
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+
+  /* Hero */
+  .hero {
+    padding: 56px 0 32px;
+    border-bottom: 4px solid var(--dark);
+  }
+  .eyebrow {
+    font-family: 'Press Start 2P', monospace;
+    color: var(--blue);
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-weight: 900;
+    font-size: 40px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--dark);
+    margin-bottom: 16px;
+  }
+  .hero .sub {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 600px;
+    line-height: 1.45;
+  }
+  .hero .meta {
+    margin-top: 28px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 3px solid var(--blue);
+    color: var(--blue);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+  .chip.solid {
+    background: var(--blue);
+    color: var(--white);
+  }
+
+  /* Stats strip */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-bottom: 1px solid var(--line);
+    padding: 24px 0;
+  }
+  .stat { padding: 0 8px; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: none; }
+  .stat .n {
+    font-weight: 900;
+    font-size: 28px;
+    color: var(--blue);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat .l {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    line-height: 1.4;
+  }
+
+  /* Filter bar */
+  .filter-bar {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    background: var(--white);
+    z-index: 10;
+  }
+  .filter-bar .label {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  .filter-list {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .filter-list::-webkit-scrollbar { display: none; }
+  .filter-btn {
+    flex-shrink: 0;
+    padding: 8px 12px;
+    border: 2px solid var(--line);
+    background: var(--white);
+    color: var(--dark);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .filter-btn:hover { border-color: var(--blue); color: var(--blue); }
+  .filter-btn.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: var(--white);
+  }
+
+  /* Use case card */
+  .cards { padding: 24px 0 32px; }
+  .card {
+    border: 4px solid var(--dark);
+    background: var(--white);
+    margin-bottom: 24px;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .card.hidden { display: none; }
+
+  .card-header {
+    padding: 20px 20px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .card-meta-left {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .num-badge {
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    padding: 6px 9px;
+    letter-spacing: 1px;
+  }
+  .team-chip {
+    border: 2px solid var(--blue);
+    color: var(--blue);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    padding: 5px 8px;
+    letter-spacing: 1px;
+  }
+  .metric-chip {
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 6px 10px;
+    border: 1px solid var(--blue);
+  }
+  .card-title {
+    font-weight: 900;
+    font-size: 24px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+    color: var(--dark);
+  }
+  .card-what {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* TLDR strip */
+  .tldr {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+  }
+  .tldr-cell {
+    padding: 14px 12px;
+    border-right: 1px solid var(--line);
+  }
+  .tldr-cell:last-child { border-right: none; }
+  .tldr-cell .l {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 7px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+  .tldr-cell .v {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--dark);
+    line-height: 1.3;
+  }
+
+  /* Why it matters */
+  .why {
+    padding: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .why .l {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    color: var(--blue);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  .why p {
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--dark);
+  }
+
+  /* Accordions */
+  .acc {
+    border-bottom: 1px solid var(--line);
+  }
+  .acc:last-child { border-bottom: none; }
+  .acc-btn {
+    width: 100%;
+    padding: 14px 20px;
+    background: var(--white);
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--dark);
+    transition: background 0.15s;
+  }
+  .acc-btn:hover { background: var(--card); }
+  .acc-btn .pixel-plus {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    color: var(--blue);
+    transition: transform 0.2s;
+  }
+  .acc.open .pixel-plus { transform: rotate(45deg); }
+  .acc-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+  .acc.open .acc-body { max-height: 1200px; }
+  .acc-content {
+    padding: 0 20px 18px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--dark);
+  }
+  .acc-content strong { color: var(--blue); }
+  .acc-content ul {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 10px;
+  }
+  .acc-content li {
+    padding: 6px 0 6px 18px;
+    position: relative;
+    color: var(--dark);
+  }
+  .acc-content li::before {
+    content: "■";
+    position: absolute;
+    left: 0;
+    color: var(--blue);
+    font-size: 10px;
+    top: 9px;
+  }
+
+  /* Scenario block */
+  .scenario {
+    background: var(--card);
+    padding: 16px;
+    margin-top: 12px;
+    border-left: 4px solid var(--blue);
+  }
+  .scenario .label {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    color: var(--blue);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  /* Footer CTA */
+  .cta-block {
+    background: var(--blue);
+    color: var(--white);
+    padding: 40px 24px;
+    margin-top: 24px;
+    text-align: left;
+    position: relative;
+  }
+  .cta-block .eyebrow { color: var(--white); }
+  .cta-block h2 {
+    font-weight: 900;
+    font-size: 32px;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .cta-block p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 24px;
+    opacity: 0.92;
+  }
+  .cta-btn {
+    display: inline-block;
+    background: var(--white);
+    color: var(--blue);
+    padding: 14px 22px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    text-decoration: none;
+    letter-spacing: 1px;
+    border: 3px solid var(--white);
+    transition: all 0.15s;
+  }
+  .cta-btn:hover {
+    background: transparent;
+    color: var(--white);
+  }
+  .cta-arrow {
+    display: inline-block;
+    margin-left: 8px;
+    font-family: 'Press Start 2P', monospace;
+  }
+
+  /* Footer */
+  .foot {
+    padding: 32px 0 48px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .foot .mono {
+    font-size: 10px;
+    color: var(--blue);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  /* Responsive */
+  @media (min-width: 600px) {
+    .wrap { padding: 0 32px; }
+    .hero { padding: 72px 0 40px; }
+    .hero h1 { font-size: 52px; }
+    .hero .sub { font-size: 20px; }
+    .card-title { font-size: 28px; }
+    .tldr-cell .v { font-size: 14px; }
+    .cta-block { padding: 56px 40px; }
+    .cta-block h2 { font-size: 40px; }
+  }
+
+  @media (max-width: 380px) {
+    .stats { grid-template-columns: repeat(3, 1fr); }
+    .stat .n { font-size: 22px; }
+    .hero h1 { font-size: 34px; }
+    .card-title { font-size: 21px; }
+    .tldr-cell { padding: 12px 8px; }
+    .tldr-cell .v { font-size: 12px; }
+  }
+
+  /* Pixel ornaments */
+  .pixel-divider {
+    height: 8px;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        var(--blue) 0 8px,
+        transparent 8px 16px
+      );
+    margin: 12px 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="eyebrow">/ DEV / NOTION &nbsp; &nbsp; THE PLAYBOOK</div>
+    <h1>10 ways SMEs and startups are already using Notion Developer.</h1>
+    <p class="sub">Notion isn't a notes app anymore. It's a backend. Here's what your team can actually do with it, with examples for sales, support, ops, marketing, finance, product, and leadership.</p>
+    <div class="meta">
+      <span class="chip solid">JUST LAUNCHED</span>
+      <span class="chip">10 USE CASES</span>
+      <span class="chip">7 TEAMS</span>
+    </div>
+  </header>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <div class="n">10</div>
+      <div class="l">USE CASES</div>
+    </div>
+    <div class="stat">
+      <div class="n">7</div>
+      <div class="l">TEAMS COVERED</div>
+    </div>
+    <div class="stat">
+      <div class="n">~4h</div>
+      <div class="l">AVG SAVED / WEEK</div>
+    </div>
+  </div>
+
+  <!-- FILTER -->
+  <div class="filter-bar">
+    <div class="label">FILTER BY TEAM</div>
+    <div class="filter-list" id="filterList">
+      <button class="filter-btn active" data-filter="all">ALL 10</button>
+      <button class="filter-btn" data-filter="sales">SALES</button>
+      <button class="filter-btn" data-filter="support">SUPPORT</button>
+      <button class="filter-btn" data-filter="marketing">MARKETING</button>
+      <button class="filter-btn" data-filter="engineering">ENGINEERING</button>
+      <button class="filter-btn" data-filter="cs">CUSTOMER SUCCESS</button>
+      <button class="filter-btn" data-filter="ops">OPERATIONS</button>
+      <button class="filter-btn" data-filter="hr">HR</button>
+      <button class="filter-btn" data-filter="finance">FINANCE</button>
+      <button class="filter-btn" data-filter="product">PRODUCT</button>
+      <button class="filter-btn" data-filter="leadership">LEADERSHIP</button>
+    </div>
+  </div>
+
+  <!-- CARDS -->
+  <main class="cards">
+
+    <!-- USE CASE 01 — SALES -->
+    <article class="card" data-team="sales">
+      <div class="card-header">
+        <div class="card-meta">
+          <div class="card-meta-left">
+            <span class="num-badge">01</span>
+            <span class="team-chip">FOR SALES</span>
+          </div>
+          <span class="metric-chip">Pipeline accuracy ↑</span>
+        </div>
+        <h2 class="card-title">A sales pipeline that doesn't lie.</h2>
+        <p class="card-what">Two-way sync between Salesforce or HubSpot and Notion. Your reps update the CRM. Your founder reads it in Notion. Nothing copy-pasted, nothing stale.</p>
+      </div>
+
+      <div class="tldr">
+        <div class="tldr-cell"><div class="l">WHAT</div><div class="v">Live CRM sync</div></div>
+        <div class="tldr-cell"><div class="l">SOLVES</div><div class="v">Stale pipeline data</div></div>
+        <div class="tldr-cell"><div class="l">METRIC</div><div class="v">Forecast confidence</div></div>
+      </div>
+
+      <div class="why">
+        <div class="l">WHY THIS MATTERS TO YOU</div>
+        <p>Most founders make pipeline decisions from a spreadsheet that was true three days ago. With Notion Developer, your Monday review pulls from live Salesforce data. You make the call based on what's actually open, not what your reps remembered to update.</p>
+      </div>
+
+      <div class="acc">
+        <button class="acc-btn" onclick="toggle(this)">Real-world example <span class="pixel-plus">+</span></button>
+        <div class="acc-body"><div class="acc-content">
+          <div class="scenario">
+            <div class="label">FRIDAY 5PM, A 20-PERSON STARTUP</div>
+            <p>The founder opens the Notion page "Pipeline This Week". It pulls the 47 open Salesforce deals, groups them by stage, flags the 4 deals that haven't moved in 14 days, and shows the projected close for the quarter. The numbers match Salesforce because they <strong>are</strong> Salesforce. No reps were asked to "update before the meeting".</p>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-btn" onclick="toggle(this)">What you need to set this up <span class="pixel-plus">+</span></button>
+        <div class="acc-body"><div class="acc-content">
+          <ul>
+            <li><strong>A CRM</strong> with an API (Salesforce, HubSpot, Pipedrive, Close)</li>
+            <li><strong>A Notion workspace</strong> on a paid plan</li>
+            <li><strong>Notion Developer access</strong> (currently in beta, sign up at notion.com/product/dev)</li>
+            <li><strong>One Notion database</strong> set up to mirror the CRM fields you care about</li>
+            <li><strong>15 minutes</strong> for the initial connector setup, then it runs itself</li>
+          </ul>
+        </div></div>
+      </div>
+    </article>
+
+    <!-- USE CASE 02 — SUPPORT -->
+    <article class="card" data-team="support">
+      <div class="card-header">
+        <div class="card-meta">
+          <div class="card-meta-left">
+            <span class="num-badge">02</span>
+            <span class="team-chip">FOR SUPPORT</span>
+          </div>
+          <span class="metric-chip">First response ↓</span>
+        </div>
+        <h2 class="card-title">Support tickets auto-triaged by Claude.</h2>
+        <p class="card-what">A ticket lands in Zendesk or Intercom. Claude reads it, tags it, drafts a reply, routes it to the right person. All visible inside Notion.</p>
+      </div>
+
+      <div class="tldr">
+        <div class="tldr-cell"><div class="l">WHAT</div><div class="v">AI ticket triage</div></div>
+        <div class="tldr-cell"><div class="l">SOLVES</div><div class="v">Slow first response</div></div>
+        <div class="tldr-cell"><div class="l">METRIC</div><div class="v">FRT, CSAT</div></div>
+      </div>
+
+      <div class="why">
+        <div class="l">WHY THIS MATTERS TO YOU</div>
+        <p>The first 10 minutes after a ticket arrives is where you win or lose CSAT. Most teams lose it because the right human doesn't see the ticket fast enough. Claude reads every ticket the second it lands, tags by topic and urgency, drafts a reply, and routes it. Your humans review the draft instead of writing from scratch.</p>
+      </div>
+
+      <div class="acc">
+        <button class="acc-btn" onclick="toggle(this)">Real-world example <span class="pixel-plus">+</span></button>
+        <div class="acc-body"><div class="acc-content">
+          <div class="scenario">
+            <div class="label">TUESDAY 9:17 AM, A 12-PERSON SAAS</div>
+            <p>A customer writes "my card got charged twice, please help". Claude reads it, tags it <strong>billing/duplicate-charge/high-priority</strong>, drafts a reply confirming the duplicate and explaining the refund timeline, routes it to the Finance-aware support agent. The human sees the ticket pre-tagged with a 90%-ready reply. They send it in 30 seconds instead of 5 minutes.</p>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-btn" onclick="toggle(this)">What you need to set this up <span class="pixel-plus">+</span></button>
+        <div class="acc-body"><div class="acc-content">
+          <ul>
+            <li><strong>A support tool</strong> with an API (Zendesk, Intercom, Freshdesk, Help Scout)</li>
+            <li><strong>Claude access</strong> (claude.ai or API)</li>
+            <li><strong>A Notion tickets database</strong> as the central queue</li>
+            <li><strong>Tag and routing rules</strong> you and Claude agree on (start with 5-7 categories)</li>
+            <li><strong>30 minutes</strong> to draft your reply guidelines, then Claude follows them</li>
+          </ul>
+        </div></div>
+      </div>
+    </article>
+
+    <!-- USE CASE 03 — MARKETING -->
+    <article class="card" data-team="marketing">
+      <div class="card-header">
+        <div class="card-meta">
+          <div class="card-meta-left">
+            <span class="num-badge">03</span>
+            <span class="team-chip">FOR MARKETING</span>
+          </div>
+          <span class="metric-chip">CPL clarity ↑</span>
+        </div>
+        <h2 class="card-title">A campaign command center, not a tab graveyard.</h2>
+        <p class="card-what">Pull GA4, Meta Ads, Google Ads, and Klaviyo into one Notion dashboard. Stop screenshot-stitching for the Monday standup.</p>
+      </div>
+
+      <div class="tldr">
+        <div class="tldr-cell"><div class="l">WHAT</div><div class="v">Multi-channel dash</div></div>
+        <div class="tldr-cell"><div class="l">SOLVES</div><div class="v">Tab switching hell</div></div>
+        <div class="tldr-cell"><div class="l">METRIC</div><div class="v">CPL, ROAS</div></div>
+      </div>
+
+      <div class="why">
+        <div class="l">WHY THIS MATTERS TO YOU</div>
+        <p>Most SME marketers spend Monday morning copying numbers from 5 dashboards into a Google Sheet that no one reads past Tuesday. Notion Developer pulls live numbers from each ad platform into one Notion page. The page updates itself. You spend Monday acting on the numbers, not collecting them.</p>
+      </div>
+
+      <div class="acc">
+        <button class="acc-btn" onclick="toggle(this)">Real-world example <span class="pixel-plus">+</span></button>
+        <div class="acc-body"><div class="acc-content">
+          <div class="scenario">
+            <div class="label">MONDAY 9 AM, A 25-PERSON ECOM BRAND</div>
+            <p>The marketing lead opens the "Last 7 Days" Notion page. Spend by channel, CPL by campaign, top 3 creatives, email open rate, abandoned cart recovery. All live. The Meta Ads CPL spiked 40% on Saturday. She kills the underperforming creative before the standup even starts. Two hours saved, one bad spend stopped.</p>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-btn" onclick="toggle(this)">What you need to set this up <span class="pixel-plus">+</span></button>
+        <div class="acc-body"><div class="acc-content">
+          <ul>
+            <li><strong>Ad platforms with APIs</strong> (Meta Ads, Google Ads, TikTok Ads)</li>
+            <li><strong>An analytics tool</strong> (GA4, Plausible, or similar)</li>
+            <li><strong>Your email tool</strong> (Klaviyo, Mailchimp, Customer.io)</li>
+            <li><strong>A Notion dashboard template</strong> with the KPIs your team actually uses</li>
+            <li><strong>1 hour</strong> for first setup, including deciding which 6-8 metrics matter</li>
+          </ul>
+        </div></div>
+      </div>
+    </article>
+
+    <!-- USE CASE 04 — ENGINEERING -->
+    <article class="card" data-team="engineering">
+      <div class="card-header">
+        <div class="card-meta">
+          <div class="card-meta-left">
+            <span class="num-badge">04</span>
+            <span class="team-chip">FOR ENGINEERING</span>
+          </div>
+          <span class="metric-chip">Sprint clarity ↑</span>
+        </div>
+        <h2 class="card-title">Notion plans the sprint. Jira runs it. They stay in sync.</h2>
+        <p class="card-what">PMs work in Notion. Engineers work in Jira. Both surfaces show the same truth because Notion Developer keeps them mirrored.</p>
+      </div>
+
+      <div class="tldr">
+        <div class="tldr-cell"><div class="l">WHAT</div><div class="v">Notion ↔ Jira sync</div></div>
+        <div class="tldr-cell"><div class="l">SOLVES</div><div class="v">PM/Eng tool split</div></div>
+        <div class="tldr-cell"><div class="l">METRIC</div><div class="v">Cycle time, sprint %</div></div>
+      </div>
+
+      <div class="why">
+        <div class="l">WHY THIS MATTERS TO YOU</div>
+        <p>PMs love Notion. Engineers won't leave Jira. The split costs you 30 minutes of context switching per person per day, plus drift between specs and tickets. Notion Developer keeps both surfaces in sync, automatically. Update the spec in Notion, the acceptance criteria on the Jira ticket updates with it.</p>
+      </div>
+
+      <div class="acc">
+        <button class="acc-btn" onclick="toggle(this)">Real-world example <span class="pixel-plus">+</span></button>
+        <div class="acc-body"><div class="acc-content">
+          <div class="scenario">
+            <div class="label">SPRINT KICKOFF, A 40-PERSON STARTUP</div>
+            <p>The PM updates the spec in Notion: a new edge case in the checkout flow. The Jira ticket auto-updates with the new acceptance criterion. The engineer sees it in their morning standup, asks one clarifying question in Notion, the PM answers. No "did you see the new spec?", no copy-paste, no Slack archaeology three weeks later.</p>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-btn" onclick="toggle(this)">What you need to set this up <span class="pixel-plus">+</span></button>
+        <div class="acc-body"><div class="acc-content">
+          <ul>
+            <li><strong>Jira or Linear</strong> (both have stable APIs)</li>
+            <li><strong>A Notion sprint database</strong> mirroring your Jira board structure</li>
+            <li><strong>Agreement on the single source of truth</strong> per field (spec lives in Notion, status lives in Jira)</li>
+            <li><strong>One eng + one PM</strong> to do the initial mapping together</li>
+          </ul>
+        </div></div>
+      </div>
+    </article>
+
+    <!-- USE CASE 05 — CS -->
+    <article class="card" data-team="cs">
+      <div class="card-header">
+        <div class="card-meta">
+          <div class="card-meta-left">
+            <span class="num-badge">05</span>
+            <span class="team-chip">FOR CS</span>
+          </div>
+          <span class="metric-chip">Churn risk ↓</span>
+        </div>
+        <h2 class="card-title">Customer health scores that actually predict churn.</h2>
+        <p class="card-what">Combine product usage (Amplitude), payments (Stripe), and support tickets into one Notion view. Spot the at-risk accounts before they cancel.</p>
+      </div>
+
+      <div class="tldr">
+        <div class="tldr-cell"><div class="l">WHAT</div><div class="v">Unified health score</div></div>
+        <div class="tldr-cell"><div class="l">SOLVES</div><div class="v">Surprise churn</div></div>
+        <div class="tldr-cell"><div class="l">METRIC</div><div class="v">NRR, churn rate</div></div>
+      </div>
+
+      <div class="why">
+        <div class="l">WHY THIS MATTERS TO YOU</div>
+        <p>Churn is almost never a surprise to the customer. It's only a surprise to you. Notion Developer pulls usage drops, billing failures, and support tickets into one health score per account. A customer that suddenly logs in 60% less + opens 2 angry tickets + has a failed payment is not a "we'll check in next quarter" account.</p>
+      </div>
+
+      <div class="acc">
+        <button class="acc-btn" onclick="toggle(this)">Real-world example <span class="pixel-plus">+</span></button>
+        <div class="acc-body"><div class="acc-content">
+          <div class="scenario">
+            <div class="label">WEDNESDAY MORNING, A 60-PERSON SAAS</div>
+            <p>The CS lead opens "At Risk Accounts" in Notion. Three accounts are flagged red: usage down >40%, ticket sentiment negative, contract renewal in 60 days. She picks up the phone before lunch on the top one, finds out their champion left the company, and saves the contract by offering to onboard the new champion. Without the dashboard, she would've learned about the churn in the renewal meeting.</p>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-btn" onclick="toggle(this)">What you need to set this up <span class="pixel-plus">+</span></button>
+        <div class="acc-body"><div class="acc-content">
+          <ul>
+            <li><strong>Product analytics</strong> (Amplitude, Mixpanel, PostHog)</li>
+            <li><strong>Billing</strong> (Stripe, Chargebee)</li>
+            <li><strong>Support tool</strong> (Zendesk, Intercom)</li>
+            <li><strong>A weighting rule</strong> for what counts as red/amber/green (start simple)</li>
+            <li><strong>2 hours</strong> with your CS lead to define the score</li>
+          </ul>
+        </div></div>
+      </div>
+    </article>
+
+    <!-- USE CASE 06 — OPS -->
+    <article class="card" data-team="ops">
+      <div class="card-header">
+        <div class="card-meta">
+          <div class="card-meta-left">
+            <span class="num-badge">06</span>
+            <span class="team-chip">FOR OPS</span>
+          </div>
+          <span class="metric-chip">Stockout rate ↓</span>
+        </div>
+        <h2 class="card-title">Inventory and fulfillment in one Notion view.</h2>
+        <p class="card-what">Sync Shopify orders, supplier sheets, and 3PL fulfillment data into Notion. Replace your "three spreadsheets and a prayer" workflow.</p>
+      </div>
+
+      <div class="tldr">
+        <div class="tldr-cell"><div class="l">WHAT</div><div class="v">Ops command center</div></div>
+        <div class="tldr-cell"><div class="l">SOLVES</div><div class="v">Stock blind spots</div></div>
+        <div class="tldr-cell"><div class="l">METRIC</div><div class="v">Fulfillment SLA</div></div>
+      </div>
+
+      <div class="why">
+        <div class="l">WHY THIS MATTERS TO YOU</div>
+        <p>Most SME ops teams run on a Shopify tab, a Google Sheet from the supplier, and an email thread with the warehouse. When stock runs low, you find out from a customer. With Notion Developer, low-stock thresholds trigger a Notion task automatically. The supplier email writes itself.</p>
+      </div>
+
+      <div class="acc">
+        <button class="acc-btn" onclick="toggle(this)">Real-world example <span class="pixel-plus">+</span></button>
+        <div class="acc-body"><div class="acc-content">
+          <div class="scenario">
+            <div class="label">ONE-PERSON OPS, A 15-PERSON D2C BRAND</div>
+            <p>The ops manager opens Notion. SKU-247 is at 32 units, threshold is 50. A task auto-created at 6 AM: "Reorder SKU-247, last supplier lead time 14 days". She approves the draft email to the supplier. Two clicks, not two hours of spreadsheet archaeology.</p>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-btn" onclick="toggle(this)">What you need to set this up <span class="pixel-plus">+</span></button>
+        <div class="acc-body"><div class="acc-content">
+          <ul>
+            <li><strong>Your ecom platform</strong> (Shopify, WooCommerce, BigCommerce)</li>
+            <li><strong>A supplier sheet</strong> (Google Sheets is fine, just needs API access)</li>
+            <li><strong>Your 3PL or warehouse data source</strong> if you outsource fulfillment</li>
+            <li><strong>Reorder thresholds</strong> per SKU (start with your top 20)</li>
+          </ul>
+        </div></div>
+      </div>
+    </article>
+
+    <!-- USE CASE 07 — HR -->
+    <article class="card" data-team="hr">
+      <div class="card-header">
+        <div class="card-meta">
+          <div class="card-meta-left">
+            <span class="num-badge">07</span>
+            <span class="team-chip">FOR HR</span>
+          </div>
+          <span class="metric-chip">Time to productivity ↓</span>
+        </div>
+        <h2 class="card-title">Day-one onboarding that builds itself.</h2>
+        <p class="card-what">New hire data flows from your HR tool into a Notion onboarding plan tailored to their role, team, and start date.</p>
+      </div>
+
+      <div class="tldr">
+        <div class="tldr-cell"><div class="l">WHAT</div><div class="v">Auto onboarding</div></div>
+        <div class="tldr-cell"><div class="l">SOLVES</div><div class="v">Day-1 chaos</div></div>
+        <div class="tldr-cell"><div class="l">METRIC</div><div class="v">First-90 retention</div></div>
+      </div>
+
+      <div class="why">
+        <div class="l">WHY THIS MATTERS TO YOU</div>
+        <p>The first week sets the bar for everything. Most SMEs onboard by sending a Google Doc that was last edited 11 months ago. With Notion Developer, the moment a hire is added in BambooHR or Rippling, their personalized onboarding page is generated in Notion: their manager, their week-1 meetings, the tools to install, the docs to read, the team they're joining.</p>
+      </div>
+
+      <div class="acc">
+        <button class="acc-btn" onclick="toggle(this)">Real-world example <span class="pixel-plus">+</span></button>
+        <div class="acc-body"><div class="acc-content">
+          <div class="scenario">
+            <div class="label">SUNDAY EVENING, A 30-PERSON STARTUP</div>
+            <p>A new junior engineer joins Monday. On Sunday, their Notion onboarding page is auto-generated: "Welcome, Aisha. Your manager is Daniel. Your week-1 meetings are scheduled. Install these 6 tools. Read these 3 docs. Your buddy is Marcus." Monday morning she opens Notion, sees a clear plan, doesn't waste her first day asking "what should I be doing?".</p>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-btn" onclick="toggle(this)">What you need to set this up <span class="pixel-plus">+</span></button>
+        <div class="acc-body"><div class="acc-content">
+          <ul>
+            <li><strong>An HRIS</strong> (BambooHR, Rippling, Personio, Deel)</li>
+            <li><strong>A Notion onboarding template</strong> per role family (engineer, sales, support, marketer)</li>
+            <li><strong>Role-to-template mapping</strong> so the right template fires for the right hire</li>
+            <li><strong>30 minutes per template</strong> to write it once</li>
+          </ul>
+        </div></div>
+      </div>
+    </article>
+
+    <!-- USE CASE 08 — FINANCE -->
+    <article class="card" data-team="finance">
+      <div class="card-header">
+        <div class="card-meta">
+          <div class="card-meta-left">
+            <span class="num-badge">08</span>
+            <span class="team-chip">FOR FINANCE</span>
+          </div>
+          <span class="metric-chip">Close time ↓</span>
+        </div>
+        <h2 class="card-title">A monthly close report leadership actually reads.</h2>
+        <p class="card-what">Pull QuickBooks or Xero into Notion. Claude writes the variance commentary. Leadership reads the page, not the 17-tab spreadsheet.</p>
+      </div>
+
+      <div class="tldr">
+        <div class="tldr-cell"><div class="l">WHAT</div><div class="v">AI-narrated close</div></div>
+        <div class="tldr-cell"><div class="l">SOLVES</div><div class="v">Unread PDFs</div></div>
+        <div class="tldr-cell"><div class="l">METRIC</div><div class="v">Decision speed</div></div>
+      </div>
+
+      <div class="why">
+        <div class="l">WHY THIS MATTERS TO YOU</div>
+        <p>The finance team works 3 days on a month-end close. The CEO opens the PDF, looks at the first chart, closes it. With Notion Developer, the numbers populate in a Notion page and Claude writes the commentary: what moved, why it moved, what to watch next month. Now leadership reads the report and acts on it.</p>
+      </div>
+
+      <div class="acc">
+        <button class="acc-btn" onclick="toggle(this)">Real-world example <span class="pixel-plus">+</span></button>
+        <div class="acc-body"><div class="acc-content">
+          <div class="scenario">
+            <div class="label">FIRST WORKING DAY OF THE MONTH</div>
+            <p>The finance lead clicks "Generate". Numbers pull from Xero. Claude writes: "Revenue ↑12% MoM driven by 4 new enterprise deals. Marketing spend ↑22% pushed CAC up to $340. Cash runway sits at 14 months." The CEO reads it in 4 minutes during her commute. By 9 AM there's a decision to slow paid spend for two weeks.</p>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-btn" onclick="toggle(this)">What you need to set this up <span class="pixel-plus">+</span></button>
+        <div class="acc-body"><div class="acc-content">
+          <ul>
+            <li><strong>Your accounting platform</strong> (Xero, QuickBooks, NetSuite)</li>
+            <li><strong>Claude access</strong> for the narrative generation</li>
+            <li><strong>A Notion close template</strong> with the sections leadership cares about</li>
+            <li><strong>Your finance lead's editorial pass</strong> before publishing (Claude drafts, human approves)</li>
+          </ul>
+        </div></div>
+      </div>
+    </article>
+
+    <!-- USE CASE 09 — PRODUCT -->
+    <article class="card" data-team="product">
+      <div class="card-header">
+        <div class="card-meta">
+          <div class="card-meta-left">
+            <span class="num-badge">09</span>
+            <span class="team-chip">FOR PRODUCT</span>
+          </div>
+          <span class="metric-chip">Signal-to-noise ↑</span>
+        </div>
+        <h2 class="card-title">Product feedback that becomes a roadmap.</h2>
+        <p class="card-what">Aggregate feedback from Slack, Intercom, support tickets, and sales calls into Notion. Claude clusters the themes so you see the real signal.</p>
+      </div>
+
+      <div class="tldr">
+        <div class="tldr-cell"><div class="l">WHAT</div><div class="v">Feedback clustering</div></div>
+        <div class="tldr-cell"><div class="l">SOLVES</div><div class="v">Loudest-voice bias</div></div>
+        <div class="tldr-cell"><div class="l">METRIC</div><div class="v">Adoption rate</div></div>
+      </div>
+
+      <div class="why">
+        <div class="l">WHY THIS MATTERS TO YOU</div>
+        <p>Most product roadmaps get built from whoever yelled loudest in the last all-hands. Notion Developer pulls every piece of customer feedback into Notion and Claude clusters it: "14 customers in the last 30 days mentioned export speed". Suddenly the roadmap reflects what customers actually want, not what the loudest engineer hates.</p>
+      </div>
+
+      <div class="acc">
+        <button class="acc-btn" onclick="toggle(this)">Real-world example <span class="pixel-plus">+</span></button>
+        <div class="acc-body"><div class="acc-content">
+          <div class="scenario">
+            <div class="label">QUARTERLY PLANNING, A 50-PERSON B2B SAAS</div>
+            <p>The product lead opens "Feedback This Quarter" in Notion. Claude's clusters: "Export speed (14 customers, 3 of them top-10 accounts)", "Mobile bugs (8 customers, mostly free tier)", "Roles and permissions (11 customers, all enterprise prospects)". The top cluster wins the next sprint. The free-tier mobile bugs go to maintenance. The roadmap is defensible because the data is visible.</p>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-btn" onclick="toggle(this)">What you need to set this up <span class="pixel-plus">+</span></button>
+        <div class="acc-body"><div class="acc-content">
+          <ul>
+            <li><strong>Feedback sources</strong> (Intercom, Zendesk, Slack channels, Gong calls, NPS surveys)</li>
+            <li><strong>Claude access</strong> for clustering and theme extraction</li>
+            <li><strong>A Notion feedback database</strong> with tags for theme, source, customer tier</li>
+            <li><strong>A weekly review ritual</strong> so the data stays fresh</li>
+          </ul>
+        </div></div>
+      </div>
+    </article>
+
+    <!-- USE CASE 10 — LEADERSHIP -->
+    <article class="card" data-team="leadership">
+      <div class="card-header">
+        <div class="card-meta">
+          <div class="card-meta-left">
+            <span class="num-badge">10</span>
+            <span class="team-chip">FOR LEADERSHIP</span>
+          </div>
+          <span class="metric-chip">Time saved ↑</span>
+        </div>
+        <h2 class="card-title">An AI agent that runs your Monday morning.</h2>
+        <p class="card-what">A Claude agent reads your Notion, queries connected databases, writes a 200-word digest. Lands in your inbox by 8 AM Monday with the only 3 things you need to look at.</p>
+      </div>
+
+      <div class="tldr">
+        <div class="tldr-cell"><div class="l">WHAT</div><div class="v">Auto-written briefing</div></div>
+        <div class="tldr-cell"><div class="l">SOLVES</div><div class="v">Status meeting hell</div></div>
+        <div class="tldr-cell"><div class="l">METRIC</div><div class="v">Hours back / week</div></div>
+      </div>
+
+      <div class="why">
+        <div class="l">WHY THIS MATTERS TO YOU</div>
+        <p>The Monday morning ritual of "what happened last week" eats 30-60 minutes for every leader and meeting in your company. A Claude agent reads everything for you: pipeline, support volume, marketing performance, eng velocity, cash position. Writes the digest. Flags what changed. You walk into Monday already briefed.</p>
+      </div>
+
+      <div class="acc">
+        <button class="acc-btn" onclick="toggle(this)">Real-world example <span class="pixel-plus">+</span></button>
+        <div class="acc-body"><div class="acc-content">
+          <div class="scenario">
+            <div class="label">MONDAY 8:02 AM, A 35-PERSON STARTUP</div>
+            <p>Founder opens email: "Week 19 digest. Revenue $182k (↑12%). 2 deals slipped from last week, both at procurement. CS flagged Acme Corp as red. Eng shipped on time, 1 P0 bug to track. Marketing CPL ↑22%, suggest pausing the underperforming Meta creative." Five minutes later, she walks into the leadership standup with three concrete decisions ready. No "what happened last week" check-in needed.</p>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-btn" onclick="toggle(this)">What you need to set this up <span class="pixel-plus">+</span></button>
+        <div class="acc-body"><div class="acc-content">
+          <ul>
+            <li><strong>The use cases above already wired</strong> (this is the agent that reads them)</li>
+            <li><strong>Claude agent access</strong> via Notion Developer</li>
+            <li><strong>A digest template</strong> defining the 5-8 sections you actually want</li>
+            <li><strong>A delivery channel</strong> (email, Slack DM, or a pinned Notion page)</li>
+          </ul>
+        </div></div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- CTA -->
+  <section class="cta-block">
+    <div class="eyebrow">READY?</div>
+    <h2>Try Notion Developer.</h2>
+    <p>The platform is live. Sign up at notion.com/product/dev and start with the use case that hurts the most. Two of these are probably worth setting up this week.</p>
+    <a class="cta-btn" href="https://www.notion.com/product/dev" target="_blank" rel="noopener">GET ACCESS <span class="cta-arrow">→</span></a>
+  </section>
+
+  <!-- FOOT -->
+  <footer class="foot">
+    <span class="mono">/ AI FOR THE REST OF US</span>
+    Built by Mikie Lee and Jia Wei Tan. Free workshops for SMEs and startups in Kuala Lumpur. Sponsored by Notion. Want to come to the next one? <a href="https://chat.whatsapp.com/DJtMsjWMnap5yu9LetLZcg" style="color: var(--blue); font-weight: 700; text-decoration: none;">Join the WhatsApp community.</a>
+  </footer>
+
+</div>
+
+<script>
+  // Accordion toggle
+  function toggle(btn) {
+    const acc = btn.parentElement;
+    acc.classList.toggle('open');
+  }
+
+  // Filter by team
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.card').forEach(card => {
+        if (filter === 'all' || card.dataset.team === filter) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+      // Scroll back to top of cards
+      document.querySelector('.cards').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+
+</body>
+</html>
